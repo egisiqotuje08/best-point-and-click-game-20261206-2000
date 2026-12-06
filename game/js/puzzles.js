@@ -10,7 +10,7 @@ export function hotspotsFor(scene) {
 
 const harborHotspots = [
   {
-    id: 'bram', x: 622, y: 408, w: 84, h: 122, walkX: 600,
+    id: 'bram', x: 606, y: 364, w: 110, h: 176, walkX: 600,
     label: () => 'Talk to Bram',
     act: (s, item, api) => {
       if (item === 'fish') return api.say([['Bram', 'For me? No — that fish is for the gull, Nori. He holds my key.']]);
@@ -156,12 +156,12 @@ const lampHotspots = [
 
 const endHotspots = [
   {
-    id: 'bram', x: 622, y: 408, w: 84, h: 122, walkX: 600,
+    id: 'bram', x: 606, y: 364, w: 110, h: 176, walkX: 600,
     label: () => 'Talk to Bram',
     act: (s, item, api) => api.say(bramGreeting(s.memory)),
   },
   {
-    id: 'ship', x: 290, y: 374, w: 190, h: 86, walkX: 430,
+    id: 'ship', x: 272, y: 340, w: 244, h: 122, walkX: 430,
     label: () => 'Watch the Ship',
     act: (s, item, api) => api.say([['Nori', 'She slides past the rocks, bell ringing thanks into the dark. We did that.']]),
   },

@@ -93,15 +93,31 @@ function resetGame() {
   api.say([['Nori', 'Dusk again. The lamp is dark, and Bram is waiting. One more night, then.']]);
 }
 
-// drawHotspotMarkers makes usable things glow gently so they read as hotspots at a glance.
+// drawHotspotMarkers makes usable things glow and names their verb at all times,
+// so a still screenshot already shows three hotspots and what each one answers.
 function drawHotspotMarkers() {
   for (const h of visibleHotspots()) {
-    const cx = h.x + h.w / 2, cy = h.y - 6;
-    const pulse = 0.6 + Math.sin(t * 3 + cx) * 0.25;
+    const cx = h.x + h.w / 2, cy = h.y - 8;
+    const pulse = 0.65 + Math.sin(t * 3 + cx) * 0.25;
+    ctx.fillStyle = `rgba(255,196,86,${pulse * 0.35})`;
+    ctx.beginPath(); ctx.arc(cx, cy, 17 + Math.sin(t * 3 + cx) * 3, 0, 7); ctx.fill();
     ctx.fillStyle = `rgba(255,196,86,${pulse})`;
-    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fill();
-    ctx.strokeStyle = `rgba(255,196,86,${pulse * 0.7})`; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(cx, cy, 10 + Math.sin(t * 3 + cx) * 2, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, 6.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = `rgba(255,233,168,${pulse})`; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(cx, cy, 12 + Math.sin(t * 3 + cx) * 2.5, 0, 7); ctx.stroke();
+    // Always-readable verb pill above the marker (below the hotspot when it would hit the title).
+    const text = h.label(state, inv.selected);
+    ctx.font = 'bold 15px system-ui, sans-serif';
+    const w = ctx.measureText(text).width + 20;
+    let px = Math.max(6, Math.min(cx - w / 2, W - w - 6));
+    let py = cy - 40;
+    if (py < 66 && cx < 560) py = h.y + h.h + 8;
+    if (py < 6) py = 6;
+    ctx.fillStyle = hover === h ? 'rgba(90,61,18,0.95)' : 'rgba(8,18,34,0.88)';
+    roundRect(ctx, px, py, w, 26, 8); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,196,86,0.9)'; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = '#f4ecd8'; ctx.textAlign = 'center';
+    ctx.fillText(text, px + w / 2, py + 18);
     if (hover === h) {
       ctx.strokeStyle = 'rgba(255,233,168,0.95)'; ctx.lineWidth = 3;
       roundRect(ctx, h.x, h.y, h.w, h.h, 10); ctx.stroke();
@@ -163,13 +179,13 @@ function frame(now) {
 function applyShot() {
   t = 2.5;
   if (shot === 'start') {
-    state.memory.metBram = true; state.memory.talks = 1; state.catX = 430;
+    state.memory.metBram = true; state.memory.talks = 1; state.catX = 398;
     mx = 664; my = 462; hover = hotspotAt(mx, my);
     api.say([['Bram', 'Nori! The lamp died at dusk and my old knees will not climb tonight.']]);
   } else if (shot === 'play') {
     Object.assign(state.memory, { metBram: true, fedGull: true, gotKey: true, unlocked: true, tookOil: true, filledLamp: true, tookMatches: true, sawShip: true });
     inv.items = ['lantern', 'rag', 'key', 'matches']; inv.selected = 'rag';
-    state.scene = 'lamp'; state.catX = 500;
+    state.scene = 'lamp'; state.catX = 466;
     mx = 660; my = 260; hover = hotspotAt(mx, my);
     api.say([['Nori', 'Oil in. Now polish the lens — salt fog would scatter the light.']]);
   } else if (shot === 'end') {

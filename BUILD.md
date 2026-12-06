@@ -31,6 +31,29 @@ dialogue and inventory at once.
 5. Take matches from the drawer; light the lamp. Ending: the beam sweeps, the ship passes
    safely, Bram recaps everything you did from memory.
 
+## REVISI VISUAL (7 Des 2026)
+
+Duel visual melawan rival terkuat kalah di kepadatan scene dan identitas visual (C4/C1),
+sementara mekanik/puzzle menang (C2). Revisi ini murni visual — mekanik, rantai puzzle,
+memori NPC, dan struktur file tidak diubah:
+
+- Scene 1 (screenshot pertama): boardwalk berplang penuh dengan tekstur grain + paku + tiang
+  ke air, cottage keeper berjendela hangat + asap cerobong, crates/barrels/rope coils/jaring
+  ikan berpelampung, dua lantern post berpendar dengan refleksi di air, kapal jauh berigging
+  di horizon, awan berlapis + kawanan camar + bulan berkrater, mercusuar bertekstur batu
+  dengan jendela hangat dan buih di karang. Bram dan Nori diperbesar ±40% dengan detail
+  wajah/pakaian/garis tabby dan bayangan tanah.
+- Hotspot: marker emas berdenyut kini selalu disertai pill label verb yang terbaca di
+  screenshot diam (Take Fish, Look at Gull, Talk to Bram, Take Oil Can, Open Lamp Room
+  Door, Look at Lighthouse) — tiga hotspot + dialog + inventory 2 objek langsung terlihat.
+- Scene 2 lamp room: rak jars/buku/lampu cadangan, peta laut terpaku, jam dinding, lukisan
+  mercusuar, gorden jendela, karpet berpola, lensa berlapis prisma dengan pantulan cahaya,
+  laci ganda dengan mug dan gulungan peta, tangga berpegangan.
+- Scene 3 ending: beam volumetrik berlapis dengan ray dan sparkles, kapal berdetail
+  (portholes menyala, rigging, bendera, wake buih), bintang jatuh, props dock foreground.
+- Verifikasi: rantai puzzle diuji ulang di Node (CHAIN OK, 15 langkah), nol URL eksternal,
+  3 screenshot diambil ulang dengan pola ?shot= yang sama dan diperiksa visual satu per satu.
+
 ## Files
 - game/index.html — page shell
 - game/style.css — layout
