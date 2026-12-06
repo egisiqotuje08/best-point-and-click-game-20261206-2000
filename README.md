@@ -1,6 +1,8 @@
 # The Last Lighthouse Cat
 
-[![make.fun](https://img.shields.io/badge/make.fun-best--point--and--click--game-ffc456)](https://make.fun/bounties/best-point-and-click-game-20261206-2000) ![rank](https://img.shields.io/badge/rank-1%20target-2ea44f) ![reward](https://img.shields.io/badge/reward-%2420%20first%20prize-blue)
+[![make.fun · best-point-and-click-game-20261206-2000](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/egisiqotuje08/best-point-and-click-game-20261206-2000/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/egisiqotuje08/best-point-and-click-game-20261206-2000/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
 
 A complete point-and-click adventure in the browser. You are **Nori**, the lighthouse cat.
 At dusk the great lamp dies, Keeper Bram's knees will not climb, a gull has stolen the brass
